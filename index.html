@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="nav">
+        <h1>Task Manager</h1>
+        <p>Manage your tasks efficiently</p>
+        <div class="toggle"></div>
+    </div>
+
+    <div class="task">
+        <form id="addForm">
+            <h2>Task Title</h2>
+            <input type="text" placeholder="e.g. Complete the assignment..." value="">
+            <h2>Category</h2>
+            <select name="" id="">
+                <option value="work">work</option>
+                <option value="personal">personal</option>
+            </select>
+            <button type="submit">+ Add Task</button>
+        </form>
+    </div>
+
+    <div class="cards"></div>
+
+    <div class="features">
+        <div class="search">
+            <input type="text" placeholder=" Search tasks...">
+            <button>All</button>
+            <button>Work</button>
+            <button>Personal</button>
+        </div>
+        <div class="counts">
+            <div class="pending"><span class="cnt1">0</span> pending</div>
+            <div class="done"><span class="cnt2">0</span> done</div>
+        </div>
+        <div class="clearall">clear all</div>
+    </div>
+
+    <hr>
+    <div class="attr-demo">
+        <h2>Attributes vs Properties</h2>
+        <p class="attr-desc">Type in the box below to see the difference between <code>input.value</code> and <code>input.getAttribute("value")</code> (original HTML attribute)</p>
+        <input type="text" value="default value" id="attrDemo">
+        <div id="attr-output"></div>
+    </div>
+
+    <hr>
+
+    <h1>Event Propagation Demo</h1>
+    <div class="box1">
+        <div class="bubbling">
+            <h3>Bubbling (bottom → up)</h3>
+            <div class="grandparent">Grandparent
+                <div class="parent">Parent
+                    <div class="child">Child
+                        <button>click me</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="log"></div>
+    </div>
+
+    <div class="box2">
+        <div class="capturing">
+            <h3>Capturing (top → down)</h3>
+            <div class="grandparent">Grandparent
+                <div class="parent">Parent
+                    <div class="child">Child
+                        <button>click me</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="log"></div>
+    </div>
+
+    <hr>
+
+    <div class="pipeline-section">
+        <h2>Browser Rendering Pipeline</h2>
+        <div class="pipeline-grid">
+            <div class="col">
+                <div class="box box-html">HTML</div>
+                <div class="arrow-down">↓</div>
+                <div class="box">Parsing</div>
+                <div class="arrow-down">↓</div>
+                <div class="box">Tokenization</div>
+                <div class="arrow-down">↓</div>
+                <div class="box box-dom">DOM Tree</div>
+            </div>
+            <div class="operator operator-plus">+</div>
+            <div class="col down">
+                <div class="box box-css">CSS</div>
+                <div class="arrow-down">↓</div>
+                <div class="box box-cssom">CSSOM Tree</div>
+            </div>
+            <div class="operator operator-arrow">→</div>
+            <div class="col">
+                <div class="box box-render">Render Tree</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="updatetask hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2>Edit Task</h2>
+                <div class="close-btn">✕</div>
+            </div>
+            <form id="editForm">
+                <h2>Task Title</h2>
+                <input type="text" placeholder="e.g. Complete the assignment...">
+                <h2>Category</h2>
+                <select name="" id="">
+                    <option value="work">work</option>
+                    <option value="personal">personal</option>
+                </select>
+                <button type="submit">Update Task</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
